@@ -45,7 +45,7 @@ def init() -> None:
     "-d",
     type=TaskDirectory(),
     prompt="What do you want to call the new task directory? "
-    "(Use all lower case and no spaces. Do not use '_import_' or '_export_')",
+    "(Use all lower case and no spaces. Do not use '_import_', '_external_', or '_export_')",
     help="This is what you want to name your new task directory. "
     "It must be all lower case and contain no spaces.",
 )
@@ -82,7 +82,7 @@ def rig():
     "-s",
     type=TaskDirectory(),
     prompt="What do you want to call the new custom task directory? "
-    "(Use all lower case and no spaces. Do not use '_import_' or '_export_')",
+    "(Use all lower case and no spaces. Do not use '_import_', '_external_', or '_export_')",
     help="This is what you want to name your new task directory. "
     "It must be all lower case and contain no spaces.",
 )
@@ -103,7 +103,7 @@ def custom(dirname: str):
     "-s",
     type=TaskDirectory(),
     prompt="What do you want to call the new subproject task directory? "
-    "(Use all lower case and no spaces. Do not use '_import_' or '_export_')",
+    "(Use all lower case and no spaces. Do not use '_import_', '_external_', or '_export_')",
     help="This is what you want to name your new task directory. "
     "It must be all lower case and contain no spaces.",
 )

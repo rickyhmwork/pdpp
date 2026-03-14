@@ -139,11 +139,9 @@ dmypy.json
 cython_debug/
 
 # PDPP-specific
-_import_/*
-!_import_/.gitkeep
-_export_/*
-!_export_/.gitkeep
-!.pdpp_export.yaml
+_external_/*
+!_external_/.gitkeep
+!_external_/.pdpp_task.yaml
 
 */input/*
 */output/*

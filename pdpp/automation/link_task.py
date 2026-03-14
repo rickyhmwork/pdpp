@@ -11,6 +11,7 @@ def make_link_task(task: BaseTask, disabled_list: List[str], final_dep_list: Lis
         link_action_list = []
         link_dep_list = []
         link_targ_list = []
+        copy_mode = dependency_metadata.uses_copy_staging()
 
         if task_with_dependency not in disabled_list:
             file_link_start = [
@@ -24,7 +25,7 @@ def make_link_task(task: BaseTask, disabled_list: List[str], final_dep_list: Lis
 
             link_action_list.extend(
                 [
-                    (file_linker, [fls, fle])
+                    (file_linker, [fls, fle, copy_mode])
                     for fls, fle in list(zip(file_link_start, file_link_end))
                 ]
             )
@@ -40,7 +41,7 @@ def make_link_task(task: BaseTask, disabled_list: List[str], final_dep_list: Lis
 
             link_action_list.extend(
                 [
-                    (dir_linker, [dls, dle])
+                    (dir_linker, [dls, dle, copy_mode])
                     for dls, dle in list(zip(dir_link_start, dir_link_end))
                 ]
             )

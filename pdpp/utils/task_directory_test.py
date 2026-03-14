@@ -63,7 +63,7 @@ class TaskDirectory(click.types.StringParamType):
             )  # type: ignore
 
         # Check for reserved names
-        if directory in ["_import_", "_export_"]:
+        if directory in ["_import_", "_external_", "_export_"]:
             raise self.fail(
                 f"\n'{directory}' is reserved and is not a valid task name. "
                 "Please try again.\n",
