@@ -1,3 +1,4 @@
+from pdpp.tasks.external_task import ExternalTask
 from pdpp.tasks.export_task import ExportTask
 from pdpp.tasks.import_task import ImportTask
 from pdpp.templates.create_gitignore import create_gitignore
@@ -11,7 +12,8 @@ def populate_new_project(_=None):
     This is also run in a new pdpp subproject.
     """
 
-    ExportTask().initialize_task()
     ImportTask().initialize_task()
+    ExternalTask().initialize_task()
+    ExportTask().initialize_task()
     create_dodo_template()
     create_gitignore()

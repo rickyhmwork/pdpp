@@ -1,7 +1,8 @@
-from os import link, remove, walk
+from os import remove, walk
 from posixpath import join
-from shutil import copytree, rmtree
+from shutil import rmtree
 
+from pdpp.automation.mylinker import dir_linker, file_linker
 from pdpp.tasks.base_task import BaseTask
 from pdpp.utils.ignorelist import ignorelist
 
@@ -23,13 +24,14 @@ def immediate_link(task: BaseTask):
 
     for key, value in task.dep_files.items():
         out_dir = join(key, value.task_out)
+        copy_mode = value.uses_copy_staging()
 
         for file_entry in value.file_list:
             pre_link = join(out_dir, file_entry)
             post_link = join(in_dir, file_entry)
-            link(pre_link, post_link)
+            file_linker(pre_link, post_link, copy_mode)
 
         for directory_entry in value.dir_list:
             pre_link = join(out_dir, directory_entry)
             post_link = join(in_dir, directory_entry)
-            copytree(pre_link, post_link, copy_function=link)
+            dir_linker(pre_link, post_link, copy_mode)

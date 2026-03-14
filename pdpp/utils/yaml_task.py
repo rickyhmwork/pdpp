@@ -8,6 +8,7 @@ def dump_self(task):
 
 def load_task(task_path):
     from pdpp.tasks.custom_task import CustomTask
+    from pdpp.tasks.external_task import ExternalTask
     from pdpp.tasks.export_task import ExportTask
     from pdpp.tasks.import_task import ImportTask
     from pdpp.tasks.standard_task import StandardTask
