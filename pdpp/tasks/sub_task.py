@@ -26,7 +26,7 @@ class SubTask(BaseTask):
     DEP_VALID = True  # Can contain dependencies for other tasks
     SRC_VALID = False  # Should soucre code be automatically parsed?
     RUN_VALID = True  # Has actions that should be executed at runtime
-    IN_DIR = "_import_"
+    IN_DIR = "_external_"
     OUT_DIR = "_export_"
     SRC_DIR = "./"
 

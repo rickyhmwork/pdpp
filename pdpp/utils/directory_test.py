@@ -3,6 +3,8 @@ from posixpath import exists, join
 from typing import Iterator, List, Tuple
 
 from pdpp.tasks.base_task import BaseTask
+from pdpp.tasks.import_task import ImportTask
+from pdpp.tasks.sub_task import SubTask
 from pdpp.utils.yaml_task import load_task
 
 
@@ -67,8 +69,15 @@ def get_riggable_tasks() -> List[BaseTask]:
     return [task for task in get_pdpp_tasks() if task.RIG_VALID]
 
 
-def get_dependency_tasks() -> List[BaseTask]:
-    return [task for task in get_pdpp_tasks() if task.DEP_VALID]
+def get_dependency_tasks(asking_task: BaseTask | None = None) -> List[BaseTask]:
+    tasks = [task for task in get_pdpp_tasks() if task.DEP_VALID]
+
+    # Subprojects stage parent-managed inputs through their own `_external_`
+    # boundary, so `_import_` should not appear as a riggable dependency source.
+    if isinstance(asking_task, SubTask):
+        tasks = [task for task in tasks if not isinstance(task, ImportTask)]
+
+    return tasks
 
 
 def get_target_tasks() -> List[BaseTask]:
