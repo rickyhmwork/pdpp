@@ -3,7 +3,12 @@ from pathlib import Path
 from click.testing import CliRunner
 
 from pdpp.main import init
-from pdpp.utils.directory_test import get_dependency_tasks, get_pdpp_tasks
+from pdpp.tasks.sub_task import SubTask
+from pdpp.utils.directory_test import (
+    get_dependency_tasks,
+    get_pdpp_tasks,
+    get_riggable_tasks,
+)
 
 
 def test_init_creates_external_boundary(tmp_path, monkeypatch):
@@ -27,6 +32,29 @@ def test_external_boundary_is_a_dependency_task(tmp_path, monkeypatch):
 
     assert "_external_" in dependency_task_names
     assert "_external_" in pdpp_task_names
+
+
+def test_external_boundary_is_riggable(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    runner = CliRunner()
+    runner.invoke(init)
+
+    riggable_task_names = {task.target_dir for task in get_riggable_tasks()}
+
+    assert "_external_" in riggable_task_names
+
+
+def test_subproject_rigging_excludes_import_boundary(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    runner = CliRunner()
+    runner.invoke(init)
+
+    dependency_task_names = {
+        task.target_dir for task in get_dependency_tasks(SubTask(target_dir="nested"))
+    }
+
+    assert "_import_" not in dependency_task_names
+    assert "_external_" in dependency_task_names
 
 
 def test_init_gitignore_ignores_external_payload_only(tmp_path, monkeypatch):

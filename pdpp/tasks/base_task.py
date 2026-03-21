@@ -46,7 +46,7 @@ class BaseTask:
         from pdpp.utils.immediate_link import immediate_link
 
         # Ask dependency questions:
-        dep_tasks = get_dependency_tasks()
+        dep_tasks = get_dependency_tasks(self)
         selected_dep_tasks = q1(dep_tasks, self)
         self.dep_files = q2(selected_dep_tasks, self)
 

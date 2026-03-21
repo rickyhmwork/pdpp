@@ -20,7 +20,7 @@ class ExternalTask(BaseTask):
         self.language: str = Language.NULL.value
         self.enabled: bool = True
 
-    RIG_VALID = False  # Can be rigged
+    RIG_VALID = True  # Can be rigged
     TRG_VALID = True  # Can have targets
     DEP_VALID = True  # Can contain dependencies for other tasks
     SRC_VALID = False  # Should source code be automatically parsed?
