@@ -67,5 +67,6 @@ def test_init_gitignore_ignores_external_payload_only(tmp_path, monkeypatch):
     assert "_external_/*" in gitignore
     assert "!_external_/.pdpp_task.yaml" in gitignore
     assert "!_external_/.gitkeep" in gitignore
+    assert "!_external_/.xref.yaml" in gitignore
     assert "_import_/*" not in gitignore
     assert "_export_/*" not in gitignore

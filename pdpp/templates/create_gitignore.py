@@ -142,6 +142,7 @@ cython_debug/
 _external_/*
 !_external_/.gitkeep
 !_external_/.pdpp_task.yaml
+!_external_/.xref.yaml
 
 */input/*
 */output/*
